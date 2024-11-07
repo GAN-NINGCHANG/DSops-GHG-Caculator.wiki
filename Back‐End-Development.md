@@ -33,7 +33,7 @@ The app uses the emission factor (or emission coefficient) method, where total G
 * The model outputs an estimate of the building’s electricity consumption per unit area (EUI). This value is multiplied by the building’s Gross Floor Area (GFA) to yield the estimated annual electricity usage.
 * The total electricity consumption is then multiplied by a location-specific emission factor to calculate the Scope 2 emissions from electricity.
 
-## Synthesis of Activity Data
+### 5. Synthesis of Activity Data
 In cases where the dataset lacks sufficient activity data, the back end uses synthetic data generation to fill in gaps. This approach ensures a robust dataset that can support accurate modeling:
 
 1. SMOTE for Resampling:
@@ -42,3 +42,23 @@ python
 
 2. Generative Adversarial Networks (GANs):
 * A GAN architecture is used to generate synthetic data based on existing patterns, increasing the model’s training data for improved accuracy.
+
+# GHG Emission from Water Usage
+The water consumption model uses data attributes like building size (SQFT), number of workers (NWKER), and a categorical encoding of the building's primary business activity (PBA). This model predicts water consumption (WTCNS) for each building based on the given attributes.
+## Key Steps in Water Consumption Estimation
+### 1. Data Preparation
+* The script reads a dataset of historical water consumption data, with building characteristics and usage statistics.
+* A LabelEncoder is used to transform the primary business activity (PBA) into a categorical encoded format suitable for the model.
+### 2. Feature Selection and Splitting Data
+* The features for the model are building size (SQFT), number of workers (NWKER), and the encoded business activity (PBA_Encoded).
+* Data is split into training and testing sets, with 5% of the data reserved for testing to evaluate the model’s performance.
+### 3. Model Selection and Hyperparameter Tuning with XGBoost
+* XGBoost is selected as the primary regression model due to its performance and scalability, particularly with structured data.
+* A parameter grid for the number of estimators, learning rate, and maximum depth is defined, and GridSearchCV is used to find the optimal combination of parameters.
+* The model is tuned to maximize the R² score, which measures the accuracy of predictions.
+### 4. Training the Optimized Model
+* With the best parameters identified, the XGBoost model is retrained on the training data to produce an optimized model.
+* After training, the model is evaluated on the test set to calculate the R² score, which quantifies the model’s prediction accuracy.
+### 5. Predicting Water Usage for New Input
+* The trained model can also predict water consumption for a new building based on its size, number of workers, and business activity.
+* This capability allows users to estimate water usage for specific buildings, even if detailed water data is unavailable.
