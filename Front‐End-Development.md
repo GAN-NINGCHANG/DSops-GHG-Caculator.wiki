@@ -6,7 +6,8 @@ The DSops Building GHG Emission Calculator’s front-end is developed using **Py
 1. Result Output Page: Displays the estimation results and provides visualizations, comparisons, and downloadable reports.
 
 # Front-End Components
-## 1. Main Page 
+## 1. Main 
+## 1. Home Page 
 The main page serves as the welcoming screen of the DSops Building GHG Emission Calculator. It introduces the app's purpose and provides a quick overview of its functionality. This page is designed with images and custom CSS styling to create a easy-to-understand interface, setting the tone for the app. Users can learn about the purpose of the app and the types of emissions that will be calculated.
 ## 2. User Input Page 
 The data gathering page is where users upload data files or enter relevant building and commute details. This page includes a file uploader for CSV files that contain information such as building name, air conditioning usage, gas consumption, cold water usage, commuting emissions, and renewable energy use.
