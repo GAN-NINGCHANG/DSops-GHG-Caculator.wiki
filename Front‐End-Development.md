@@ -18,7 +18,8 @@ The result output page displays the results of the GHG emission estimation and p
 * Top 5 Closest Companies: Uses Euclidean distance calculations to identify and list companies with similar GHG profiles, enabling comparative analysis.
 * Visualization with Altair: A stacked bar chart created with Altair visualizes the GHG emissions across different factors (AC, gas, cold water, commuting, and renewable energy use) for the selected company and similar companies.
 * PDF Report Generation: Users can generate and download a PDF report summarizing the selected company's emissions data and providing comparison information. This report generation feature utilizes ReportLab to create a downloadable, print-friendly document.
-
+## 3. Transportation Input Page 
+ 
 # Front-End Technologies and Libraries
 The app’s front-end utilizes several key libraries and tools to deliver a smooth, engaging experience:
 
