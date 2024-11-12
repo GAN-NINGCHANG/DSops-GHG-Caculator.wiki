@@ -12,13 +12,13 @@ The main page serves as the welcoming screen of the DSops Building GHG Emission 
 The data gathering page is where users upload data files or enter relevant building and commute details. This page includes a file uploader for CSV files that contain information such as building name, air conditioning usage, gas consumption, cold water usage, commuting emissions, and renewable energy use.
 * File Validation: The app checks whether the uploaded CSV file contains the required columns (BuildingName, AC, GAS, COLDING, COMMUTE, and RENEWABLE). If these columns are missing, the app prompts the user with an error message, ensuring data integrity.
 * Sidebar Selection: A sidebar component allows users to select a specific building for which they want to analyze GHG emissions.
+## 3. Transportation Input Page 
 ## 4. Result Output Page
 The result output page displays the results of the GHG emission estimation and provides additional visualizations and comparison insights:
 * GHG Emission Overview: Displays key metrics for the selected building, highlighting the highest emission factor to help users identify significant areas of improvement.
 * Top 5 Closest Companies: Uses Euclidean distance calculations to identify and list companies with similar GHG profiles, enabling comparative analysis.
 * Visualization with Altair: A stacked bar chart created with Altair visualizes the GHG emissions across different factors (AC, gas, cold water, commuting, and renewable energy use) for the selected company and similar companies.
 * PDF Report Generation: Users can generate and download a PDF report summarizing the selected company's emissions data and providing comparison information. This report generation feature utilizes ReportLab to create a downloadable, print-friendly document.
-## 3. Transportation Input Page 
  
 # Front-End Technologies and Libraries
 The app’s front-end utilizes several key libraries and tools to deliver a smooth, engaging experience:
