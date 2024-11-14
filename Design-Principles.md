@@ -4,9 +4,9 @@ The DSops Building GHG Emission Calculator is built on several foundational desi
 
 Several internationally established frameworks provide guidance on how to measure and report GHG emissions, including:
 
-* ** The Greenhouse Gas Protocol: **This globally recognized standard divides emissions into Scopes 1, 2, and 3, depending on the source and type of emission. Scope 2 covers indirect emissions from purchased electricity, while Scope 3 includes indirect emissions from activities such as employee commuting.
+* **The Greenhouse Gas Protocol:**This globally recognized standard divides emissions into Scopes 1, 2, and 3, depending on the source and type of emission. Scope 2 covers indirect emissions from purchased electricity, while Scope 3 includes indirect emissions from activities such as employee commuting.
 * **ISO 14064:** An international standard that specifies principles for the quantification and reporting of GHG emissions, offering consistency for organizations to follow.
-* **Carbon Disclosure Project (CDP): **Provides a reporting platform that encourages transparency and allows organizations to disclose environmental impact, including building and operational emissions.
+* **Carbon Disclosure Project (CDP):**Provides a reporting platform that encourages transparency and allows organizations to disclose environmental impact, including building and operational emissions.
 These frameworks offer comprehensive guidelines, yet practical implementation can be challenging. Many small-to-medium-sized organizations lack the resources to gather the detailed data required for these frameworks, which makes simplified approaches, like the emission coefficient method, attractive for widespread adoption.
 
 ***
