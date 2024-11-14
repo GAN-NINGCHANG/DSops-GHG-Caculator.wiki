@@ -68,7 +68,7 @@ The page has Previous and Next buttons that allow users to navigate between diff
 3. If the required fields are complete, the page moves to the next activity.
 4. If the user is on any activity other than the first, they can simply proceed to the next category.
 
-## Transportation Data Collection
+### Transportation Data Collection
 1. Page Introduction
 This page provides users with a tool to input and upload transportation data for calculating and estimating commuting emissions. Users can either manually input company information (such as the company name or postal code) or upload a CSV file containing transportation data. The page uses this input data to estimate commuting emissions, helping users gain insights into transportation-related carbon emissions.
 2. Page Layout and Functionality Overview
@@ -102,7 +102,7 @@ Relevant data and results are saved in st.session_state to enable stateful acces
 The page includes a "Previous" button for navigating back and a "Submit" button to submit the input data and proceed to the next page.
 Upon successful submission, a confirmation message is displayed along with detailed input data.
 
-## Output and Visualization
+## 3. Output and Visualization
 * Loading Data and Parameters
 Data is loaded primarily through `st.session_state.global_vars`, which retrieves details the user has entered on previous pages, including building information and emission-related data. The code also calculates the amount of various types of waste by multiplying benchmark values with the building's occupancy, making it easy for users to avoid repetitive data entry. All this data is then stored in a dictionary called `data`, ready for later display and analysis. This design improves efficiency and readability by centralizing data management.
 
@@ -124,7 +124,7 @@ The sensitivity analysis uses the `sensitivity_analysis.EmissionsSensitivityAnal
 * Generating a PDF Report
 The page includes a PDF report generation feature, allowing users to download a PDF file containing their building information and emission analysis by clicking a button. The report includes a title, data summary, and tables, designed with grid lines for readability using ReportLab. This feature allows users to save the analysis results for future reference or sharing, meeting the needs for data archiving and sharing while extending the usefulness of the application’s information.
 
-## Connection between the Pages
+## 4. Connection between the Pages
 * Streamlit Configuration and Layout
 At the beginning, the code sets up Streamlit’s configuration to establish a wide-screen layout using `st.set_page_config(layout="wide")`. This layout choice is particularly suitable for applications requiring extensive visual space to display tables, charts, or input fields, enhancing readability and user interaction. By defining the layout explicitly, the application ensures a more user-friendly interface, especially for users on larger screens where data and UI elements can be spread out for easier interaction.
 * Page State Management for Navigation
