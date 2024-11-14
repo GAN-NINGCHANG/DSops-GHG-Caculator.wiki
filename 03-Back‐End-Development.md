@@ -165,7 +165,7 @@ If users provide detailed residential addresses and commute methods for employee
 * a. Individual Commute Route Calculation: The system uses each employee’s residential address to calculate commute routes to the office via Google Maps API and confirms the commute method (e.g., driving, walking, transit).
 * b. Total Commute Distance and Emissions Calculation: After summing the commute distances for all employees, the system calculates the total commute emissions for the office based on emissions factors specific to each commute mode.
 
-### GHG Emission Calculation from model 
+### 3. GHG Emission Calculation from model 
 After estimating or calculating the total distances for each commuting mode for all employees at the office, we apply emission factors for each mode of transportation (i.e., greenhouse gas emissions per person per kilometer for each specific commute mode). By multiplying these emission factors by the corresponding total distances, we obtain the greenhouse gas emissions for a single commute. We then incorporate the work model provided by the user—such as the number of days working from home each week—to calculate the total greenhouse gas emissions for all commutes over a specified period.
 
 ![Screenshot 2024-11-14 at 2 32 35 PM](https://github.com/user-attachments/assets/0d694beb-20d9-491c-89e3-3512e9d9fcb5)
