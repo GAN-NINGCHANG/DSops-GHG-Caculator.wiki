@@ -6,6 +6,71 @@ The following sections break down each aspect of the calculation, with a focus o
 
 ***
 
+# Benchmark
+
+For the estimated data, we calculated the daily energy and water consumption for hotels, retail buildings, office buildings, and mixed-use buildings based on known data and appropriate formulas, considering factors such as the number of people, total building area, and for hotels, additional factors like the number of rooms and occupancy rate. Below are the estimation methods and calculation formulas for each building type.
+
+## Energy Consumption Estimation
+
+1. **Hotel Total Energy Consumption**  
+   The energy consumption of a hotel includes energy for individual rooms, public areas, and dining areas. Considering the occupancy rate, the formula is as follows:  
+   Total Energy Consumption = (Energy per Room × Number of Rooms + Energy per Public Area × Public Area + Energy per Dining Area × Dining Area) × Occupancy Rate
+
+2. **Retail Total Energy Consumption**  
+   The energy consumption of retail buildings mainly comes from lighting, air conditioning, and other equipment. The formula is as follows:  
+   Total Energy Consumption = (Lighting Energy + Air Conditioning Energy + Other Equipment Energy) × Building Area
+
+3. **Office Total Energy Consumption**  
+   The energy consumption of office buildings comes from lighting, air conditioning, and other equipment. The formula is as follows:  
+   Total Energy Consumption = (Lighting Energy + Air Conditioning Energy + Other Equipment Energy) × Building Area
+
+4. **Mixed Development Total Energy Consumption**  
+   For mixed-use buildings, the total energy consumption is calculated by multiplying the area ratio of each building type by the corresponding energy consumption for that building type, as follows:  
+   Total Energy Consumption = Building Type Area Ratio × Corresponding Energy Consumption × Building Area
+
+## Water Consumption Estimation
+
+1. **Hotel Total Water Consumption**  
+   The water consumption of hotels includes water for cleaning and for people’s use (such as cleaning facilities and bathing). The formula is as follows:  
+   Total Water Consumption = Cleaning Water per Area × Building Area + (Per Capita Cleaning Facility Water + Per Capita Bathing Water) × Total People
+
+2. **Retail Total Water Consumption**  
+   The water consumption of retail buildings includes cleaning water, water for cleaning facilities, and water for dining areas. The formula is as follows:  
+   Total Water Consumption = Cleaning Water per Area × Building Area + Per Capita Cleaning Facility Water × Total People + Water per Dining Area × Dining Area
+
+3. **Office Total Water Consumption**  
+   The water consumption of office buildings includes cleaning water and water for people’s use (such as cleaning facilities and drinking water). The formula is as follows:  
+   Total Water Consumption = Cleaning Water per Area × Building Area + (Per Capita Cleaning Facility Water + Per Capita Drinking Water) × Total People
+
+4. **Mixed Development Total Water Consumption**  
+   For mixed-use buildings, the total water consumption is calculated similarly by using the area ratio and corresponding water consumption data for each building type:  
+   Total Water Consumption = Building Type Area Ratio × Corresponding Water Consumption × Building Area
+
+## Benchmark Data
+
+- **Energy per Room** (15-20 m²): 11-15 kWh/day  
+- **Energy per Public Area**: 0.52-0.71 kWh/day  
+- **Energy per Dining Area**: 0.6-0.8 kWh/day  
+- **Lighting Energy**: 0.04-0.05 kWh/day  
+- **Air Conditioning Energy**: 0.27-0.37 kWh/day  
+- **Other Equipment Energy**: 0.08-0.14 kWh/day  
+- **Drinking Water per Capita**: 2.74-3.70 L/day  
+- **Water per Dining Area**: 0.16t-0.3t/day  
+- **Cleaning Water per Area**: 1-2 L/day  
+- **Per Capita Cleaning Facility Water**: 6-9 L/visit  
+- **Per Capita Bathing Water**: 90-120 L/visit
+
+## Data Sources
+
+- [Energy performance of hotel buildings in Singapore](https://www.researchgate.net/publication/222687653_A_study_on_energy_performance_of_hotel_buildings_in_Singapore)
+- [Lighting and Air Conditioning in Singapore](https://www.litoelectrical.com/blog/hdb-home-lighting-guide-singapore), [What size of air conditioner do I need?](https://www.hitachiaircon.com/sg/magazine/what-size-of-air-conditioner-do-i-need)
+- [International Journal of Low-Carbon Technologies](https://academic.oup.com/ijlct/article/11/1/66/2363520)
+- [Harvard Health - How much water should you drink?](https://www.health.harvard.edu/staying-healthy/how-much-water-should-you-drink)
+- [Lighting for office buildings in Singapore](https://www.lighting-singapore.com/articles/lighting-for-office.html), [BCA](https://www.bca.gov.sg)
+- [Water KPIs for Offices](https://www.ciria.org/CIRIA/Resources/Free_publications/KPI_water_offices.aspx)
+- [Sustainability and Water Consumption in Bathrooms](https://www.hansgrohe.com.sg/magazine/sustainability/water-consumption-bath-tub)
+
+
 # Emission Factor Method
 
 The app uses the emission factor (or emission coefficient) method, where total GHG emissions for an activity are calculated by multiplying the activity data (e.g., electricity usage) by a predefined emission factor. This method is widely recognized for its effectiveness in providing accurate GHG estimates and is supported by global standards such as the Greenhouse Gas Protocol.
