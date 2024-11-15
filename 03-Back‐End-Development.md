@@ -70,6 +70,7 @@ For the estimated data, we calculated the daily energy and water consumption for
 - [Water KPIs for Offices](https://www.ciria.org/CIRIA/Resources/Free_publications/KPI_water_offices.aspx)
 - [Sustainability and Water Consumption in Bathrooms](https://www.hansgrohe.com.sg/magazine/sustainability/water-consumption-bath-tub)
 
+***
 
 # Emission Factor Method
 
