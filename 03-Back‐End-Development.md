@@ -80,33 +80,33 @@ The app uses the emission factor (or emission coefficient) method, where total G
 
 The calculation framework includes several key components, encompassing the major sources of emissions from an office building: **Electricity**, **Natural Gas**, **Water**, **Waste**, and **Commute**. Each source is handled individually before aggregating the results into total office emissions.
 
-- **Electricity**: The GHG emissions from electricity are calculated using the formula:
-  \[
+- **Electricity**: The GHG emissions from electricity are calculated using the formula:  
+  ```math
   \text{Electricity Emissions} = (\text{Electricity Amount} \times \text{Electricity Factor}) \times (1 - \text{Renewable Percentage})
-  \]
+  ```
   This accounts for the share of renewable energy used, reducing the emission footprint proportionally.
 
-- **Natural Gas**: Natural gas emissions are estimated as:
-  \[
+- **Natural Gas**: Natural gas emissions are estimated as:  
+  ```math
   \text{Natural Gas Emissions} = \text{Natural Gas Amount} \times \text{Natural Gas Factor}
-  \]
+  ```
 
-- **Water**: The emissions from water consumption are calculated by:
-  \[
+- **Water**: The emissions from water consumption are calculated by:  
+  ```math
   \text{Water Emissions} = \text{Water Amount} \times \text{Water Factor}
-  \]
+  ```
   This considers the emissions associated with water extraction, treatment, and distribution.
 
-- **Waste**: Waste-related emissions are summed across all waste types:
-  \[
+- **Waste**: Waste-related emissions are summed across all waste types:  
+  ```math
   \text{Waste Emissions} = \sum (\text{Certain Type Waste Amount} \times \text{Corresponding Factor})
-  \]
+  ```
   This approach accommodates the diverse emissions profiles of different waste materials.
 
-- **Commute**: Employee commute emissions are calculated with:
-  \[
+- **Commute**: Employee commute emissions are calculated with:  
+  ```math
   \text{Commute Emissions} = \left[ (\text{Drive Distance} \times \text{Drive Factor}) + (\text{Transit Distance} \times \text{Transit Factor}) \right] \times (1 - \text{Work Frequency})
-  \]
+  ```
   This formula adjusts for the reduction in commuting emissions due to remote work.
 
 The total GHG emissions for the office building are then obtained by summing the emissions from all these sources.
