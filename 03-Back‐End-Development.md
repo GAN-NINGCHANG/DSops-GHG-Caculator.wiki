@@ -236,6 +236,77 @@ After estimating or calculating the total distances for each commuting mode for 
 
 ![Screenshot 2024-11-14 at 2 32 35 PM](https://github.com/user-attachments/assets/0d694beb-20d9-491c-89e3-3512e9d9fcb5)
 
+## Data Management
+
+To effectively manage user data and facilitate dynamic model updates, we use Firebase as the cloud database for this project. Firebase offers several advantages, including real-time data synchronization, high scalability, and robust security features, ensuring user data is both accessible and protected.
+
+In our Firebase setup, we have structured the database into three main collections:
+
+1. **Full_table**: This serves as a comprehensive repository for user-provided information, enabling us to consolidate and analyze all relevant data inputs effectively.
+   
+2. **Electricity_data**: This collection is specifically designed to store and update inputs related to the electricity consumption model. As users provide more data over time, this collection dynamically evolves to improve the model's precision in estimating electricity usage.
+
+3. **Water_data**: This collection is used for the water consumption model. Similar to the electricity dataset, it integrates new user inputs continuously, enabling us to refine water consumption estimations incrementally.
+
+As user engagement increases and more data becomes available, these models are continuously updated, enabling us to generate more accurate and personalized predictions. This dynamic approach ensures that the system remains responsive and improves over time to meet user-specific needs.
+
+## Data Simulation
+
+Given the constraints on the availability of real-world building data, we employed a data simulation approach to construct a comprehensive and detailed dataset suitable for industry benchmarking. This process was essential to ensure that the analysis captures the variability and complexity of greenhouse gas (GHG) emissions across diverse building types, while also addressing gaps in available data.
+
+### **Step 1: Loading Data from Existing Sources**
+We started with a limited dataset derived from real Singaporean buildings, including the following key variables:
+- **Building_Type**: Categories such as residential, commercial, and industrial buildings.
+- **Gross_Floor_Area (GFA)**: The total built-up area of each building.
+- **Energy Use Intensity (EUI)**: Energy consumption per square meter, measured in kWh/m².
+
+These initial variables provided a foundation for constructing the simulation.
+
+---
+
+### **Step 2: Dataset Expansion**
+To create a representative dataset with 10,000 rows, we extended the initial dataset by:
+1. **Adjusting Proportions**: Using the distribution of building types observed in the initial data to maintain realistic proportions of residential, commercial, and industrial buildings.
+2. **Scaling Gross Floor Area**: Expanding the range of GFA values to include small, medium, and large-scale buildings, reflecting real-world variability across different types of developments.
+
+This process ensured the expanded dataset included a diverse and realistic representation of building characteristics.
+
+---
+
+### **Step 3: Simulating Additional Attributes**
+To enhance the richness of the dataset, we simulated other building-specific information, including:
+- **Building_Name**: Assigning unique identifiers to each building for clarity and traceability.
+- **Postal_Code**: Generating location-based identifiers to provide spatial context.
+- **Work_Frequency**: Simulating employee work schedules (e.g., days worked in-office vs. remotely) to account for occupancy patterns.
+- **Renewable_Energy_Proportion**: Estimating the proportion of energy sourced from renewables for each building, adding an environmental dimension.
+
+These attributes introduced variability that allowed for more detailed modeling and analysis.
+
+---
+
+### **Step 4: Modeling Headcount Estimation**
+Using our trained model and the simulated water dataset, we predicted the number of occupants for each building. The model utilized **Building_Type** and **Gross_Floor_Area** as independent variables to estimate building headcount. This step was critical, as occupancy data serves as a key input for calculating energy and water usage as well as emissions from human activities.
+
+---
+
+### **Step 5: Emission Source Modeling**
+For each building, we applied trained models to estimate emissions from various sources, including:
+- **Electricity Consumption**: Based on energy usage and emission factors for Singapore’s energy grid.
+- **Water Consumption**: Using water usage predictions to estimate emissions associated with water supply and treatment.
+- **Transport Emissions**: Simulating emissions from employee commutes by considering average distances and vehicle types.
+
+Each emission source was paired with its corresponding emission factor (e.g., kg CO₂e per kWh, per liter of water, or per kilometer) to compute total emissions for each building.
+
+---
+
+### **Step 6: GHG Emissions Calculation**
+For every building, total activity data (e.g., energy consumption, water usage, transport distances) was multiplied by its respective emission factors. This allowed us to calculate total GHG emissions for each building. Additionally, we derived **GHG Unit Intensity** metrics, such as emissions per square meter or per person, to enable standardized benchmarking across buildings.
+
+---
+
+### **Final Result**
+The result of this simulation process was a **Full_Table** with 36 columns and 10,000 rows. This table includes detailed building characteristics, activity data, and calculated GHG emissions, providing a robust dataset for industry benchmarking. By simulating diverse scenarios and leveraging predictive models, this approach enables stakeholders to gain actionable insights into building sustainability and identify opportunities for emission reduction across different building types and scales.
+
 
 
 
