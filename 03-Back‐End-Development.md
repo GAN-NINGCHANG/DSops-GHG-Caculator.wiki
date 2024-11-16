@@ -76,6 +76,99 @@ For the estimated data, we calculated the daily energy and water consumption for
 
 The app uses the emission factor (or emission coefficient) method, where total GHG emissions for an activity are calculated by multiplying the activity data (e.g., electricity usage) by a predefined emission factor. This method is widely recognized for its effectiveness in providing accurate GHG estimates and is supported by global standards such as the Greenhouse Gas Protocol.
 
+## **Basic Framework**
+
+The calculation framework includes several key components, encompassing the major sources of emissions from an office building: **Electricity**, **Natural Gas**, **Water**, **Waste**, and **Commute**. Each source is handled individually before aggregating the results into total office emissions.
+
+- **Electricity**: The GHG emissions from electricity are calculated using the formula:
+  \[
+  \text{Electricity Emissions} = (\text{Electricity Amount} \times \text{Electricity Factor}) \times (1 - \text{Renewable Percentage})
+  \]
+  This accounts for the share of renewable energy used, reducing the emission footprint proportionally.
+
+- **Natural Gas**: Natural gas emissions are estimated as:
+  \[
+  \text{Natural Gas Emissions} = \text{Natural Gas Amount} \times \text{Natural Gas Factor}
+  \]
+
+- **Water**: The emissions from water consumption are calculated by:
+  \[
+  \text{Water Emissions} = \text{Water Amount} \times \text{Water Factor}
+  \]
+  This considers the emissions associated with water extraction, treatment, and distribution.
+
+- **Waste**: Waste-related emissions are summed across all waste types:
+  \[
+  \text{Waste Emissions} = \sum (\text{Certain Type Waste Amount} \times \text{Corresponding Factor})
+  \]
+  This approach accommodates the diverse emissions profiles of different waste materials.
+
+- **Commute**: Employee commute emissions are calculated with:
+  \[
+  \text{Commute Emissions} = \left[ (\text{Drive Distance} \times \text{Drive Factor}) + (\text{Transit Distance} \times \text{Transit Factor}) \right] \times (1 - \text{Work Frequency})
+  \]
+  This formula adjusts for the reduction in commuting emissions due to remote work.
+
+The total GHG emissions for the office building are then obtained by summing the emissions from all these sources.
+
+---
+
+## **Determination of Emission Factors**
+
+The emission factors used in the calculations are carefully sourced from reliable organizations and tailored to the Singaporean context, ensuring relevance and accuracy:
+
+- **Electricity**: 
+  - Unit: kg CO₂/kWh
+  - Value: 0.4168
+  - Source: **Energy Market Authority (EMA)**
+  - This factor reflects the average emissions from Singapore’s energy grid, accounting for the energy mix of fossil fuels and renewables.
+
+- **Natural Gas**: 
+  - Unit: kg CO₂/t
+  - Value: 2,692.8
+  - Source: **National Environment Agency (NEA)**
+  - This represents emissions from the combustion of natural gas for energy generation.
+
+- **Water**: 
+  - Unit: kg CO₂/t
+  - Value: 1.3
+  - Source: Life cycle assessment of water supply in Singapore
+  - The factor captures emissions from water extraction, treatment, and distribution processes.
+
+- **Waste**:
+  - Unit: kg CO₂/t
+  - Value: Differing by waste type
+  - Source: **Environmental Protection Agency (EPA)**
+  - The emissions depend on the type of waste material (e.g., plastics, wood, ferrous metal). Factors account for processes such as production, recycling, landfill, combustion, and composting, adjusted for Singapore’s recycling rates.
+
+- **Commute**:
+  - Units:
+    - Drive: 0.118 kg CO₂/km
+    - Transit: 0.0431 kg CO₂/km
+  - Source: **SMRT (Singapore Mass Rapid Transit)**
+  - These values represent emissions per kilometer for private vehicles and public transport, based on average commuting behavior in Singapore.
+
+---
+
+### **1. Key Considerations**
+- **Renewable Energy Adjustment**: The renewable percentage factor in the electricity emissions calculation allows users to account for the proportion of electricity sourced from renewable energy, such as solar power. This adjustment reduces emissions proportionally.
+- **Work Frequency Impact**: By factoring in remote work through a “work frequency” multiplier, the model dynamically adjusts commute emissions to reflect modern work patterns, such as hybrid or fully remote setups.
+
+---
+
+### **2. About Waste Emissions**
+The emissions from waste were determined based on detailed classifications:
+- Categories include **ferrous metal**, **paper/cardboard**, **construction & demolition waste**, **plastics**, **food**, **horticultural waste**, **wood**, **textile/leather**, **glass**, and others.
+- Lifecycle emissions were calculated using an **LCA (Life Cycle Assessment) approach**, combining emissions from:
+  - Production
+  - Recycling
+  - Landfill disposal
+  - Combustion
+  - Composting
+- Singapore’s recycling rate was incorporated to reflect local waste management practices.
+
+---
+
 ***
 ## GHG Emission from Electricity Usage
 ### 1. Data Collection
@@ -236,7 +329,7 @@ After estimating or calculating the total distances for each commuting mode for 
 
 ![Screenshot 2024-11-14 at 2 32 35 PM](https://github.com/user-attachments/assets/0d694beb-20d9-491c-89e3-3512e9d9fcb5)
 
-## Data Management
+# Data Management
 
 To effectively manage user data and facilitate dynamic model updates, we use Firebase as the cloud database for this project. Firebase offers several advantages, including real-time data synchronization, high scalability, and robust security features, ensuring user data is both accessible and protected.
 
@@ -250,11 +343,11 @@ In our Firebase setup, we have structured the database into three main collectio
 
 As user engagement increases and more data becomes available, these models are continuously updated, enabling us to generate more accurate and personalized predictions. This dynamic approach ensures that the system remains responsive and improves over time to meet user-specific needs.
 
-## Data Simulation
+# Data Simulation
 
 Given the constraints on the availability of real-world building data, we employed a data simulation approach to construct a comprehensive and detailed dataset suitable for industry benchmarking. This process was essential to ensure that the analysis captures the variability and complexity of greenhouse gas (GHG) emissions across diverse building types, while also addressing gaps in available data.
 
-### **Step 1: Loading Data from Existing Sources**
+## **Step 1: Loading Data from Existing Sources**
 We started with a limited dataset derived from real Singaporean buildings, including the following key variables:
 - **Building_Type**: Categories such as residential, commercial, and industrial buildings.
 - **Gross_Floor_Area (GFA)**: The total built-up area of each building.
@@ -264,7 +357,7 @@ These initial variables provided a foundation for constructing the simulation.
 
 ---
 
-### **Step 2: Dataset Expansion**
+## **Step 2: Dataset Expansion**
 To create a representative dataset with 10,000 rows, we extended the initial dataset by:
 1. **Adjusting Proportions**: Using the distribution of building types observed in the initial data to maintain realistic proportions of residential, commercial, and industrial buildings.
 2. **Scaling Gross Floor Area**: Expanding the range of GFA values to include small, medium, and large-scale buildings, reflecting real-world variability across different types of developments.
@@ -273,7 +366,7 @@ This process ensured the expanded dataset included a diverse and realistic repre
 
 ---
 
-### **Step 3: Simulating Additional Attributes**
+## **Step 3: Simulating Additional Attributes**
 To enhance the richness of the dataset, we simulated other building-specific information, including:
 - **Building_Name**: Assigning unique identifiers to each building for clarity and traceability.
 - **Postal_Code**: Generating location-based identifiers to provide spatial context.
@@ -284,12 +377,12 @@ These attributes introduced variability that allowed for more detailed modeling 
 
 ---
 
-### **Step 4: Modeling Headcount Estimation**
+## **Step 4: Modeling Headcount Estimation**
 Using our trained model and the simulated water dataset, we predicted the number of occupants for each building. The model utilized **Building_Type** and **Gross_Floor_Area** as independent variables to estimate building headcount. This step was critical, as occupancy data serves as a key input for calculating energy and water usage as well as emissions from human activities.
 
 ---
 
-### **Step 5: Emission Source Modeling**
+## **Step 5: Emission Source Modeling**
 For each building, we applied trained models to estimate emissions from various sources, including:
 - **Electricity Consumption**: Based on energy usage and emission factors for Singapore’s energy grid.
 - **Water Consumption**: Using water usage predictions to estimate emissions associated with water supply and treatment.
@@ -299,12 +392,12 @@ Each emission source was paired with its corresponding emission factor (e.g., kg
 
 ---
 
-### **Step 6: GHG Emissions Calculation**
+## **Step 6: GHG Emissions Calculation**
 For every building, total activity data (e.g., energy consumption, water usage, transport distances) was multiplied by its respective emission factors. This allowed us to calculate total GHG emissions for each building. Additionally, we derived **GHG Unit Intensity** metrics, such as emissions per square meter or per person, to enable standardized benchmarking across buildings.
 
 ---
 
-### **Final Result**
+## **Final Result**
 The result of this simulation process was a **Full_Table** with 36 columns and 10,000 rows. This table includes detailed building characteristics, activity data, and calculated GHG emissions, providing a robust dataset for industry benchmarking. By simulating diverse scenarios and leveraging predictive models, this approach enables stakeholders to gain actionable insights into building sustainability and identify opportunities for emission reduction across different building types and scales.
 
 
