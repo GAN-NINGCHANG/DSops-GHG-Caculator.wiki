@@ -32,3 +32,9 @@ Scope 2 Emissions: The app asks users to provide data on electricity and water u
 Scope 3 Emissions: For Scope 3, the app uses location-based data to calculate employee commute distances, either from specific addresses or from general building location data. The app then applies emission factors for various transportation modes to estimate GHG emissions from commuting.
 
 Finally, the app aggregates Scope 2 and Scope 3 emissions to give users a total GHG emission estimate for the building, providing them with a comprehensive overview of their environmental impact.
+
+Our calculation methodology is highly flexible, catering to a variety of user needs and data availability. Users can choose to provide precise resource consumption data, such as electricity or water usage, to achieve more reliable and accurate calculations of GHG emissions. Alternatively, for users who may not have detailed consumption data, the app allows them to input basic information, such as the number of employees, building size, or operational parameters, to obtain an initial estimate of their environmental impact.
+
+Our approach is built on the principle of adaptability: when precise consumption data is available, the app performs direct calculations using the provided figures to ensure the highest accuracy. In cases where such data is unavailable, the app leverages advanced predictive algorithms to estimate resource consumption based on user inputs. These estimations are then used to calculate GHG emissions, ensuring users still receive meaningful and actionable insights into their environmental footprint.
+
+This dual-level flexibility ensures that the tool is accessible to users with varying levels of data readiness, empowering them to understand and manage their GHG emissions effectively, regardless of the data they can provide.
